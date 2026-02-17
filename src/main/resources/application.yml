@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: supply-chain-management
+  profiles:
+    active: dev
+
+app:
+  jwt:
+    secret: "ChangeThisSecretToASecureAtLeast32ByteSecretValue1234"
+    access-expiration-seconds: 3600
