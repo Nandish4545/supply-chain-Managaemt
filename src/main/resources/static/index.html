@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCM Dashboard</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="container">
+  <aside class="sidebar">
+    <h2>SCM</h2>
+    <button onclick="showSection('auth')">Auth</button>
+    <button onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('suppliers')">Suppliers</button>
+    <button onclick="showSection('inventory')">Inventory</button>
+  </aside>
+
+  <main class="content">
+    <section id="auth" class="panel active">
+      <h3>Login</h3>
+      <input id="email" placeholder="Email" />
+      <input id="password" type="password" placeholder="Password" />
+      <button onclick="login()">Login</button>
+      <p id="authMessage"></p>
+    </section>
+
+    <section id="dashboard" class="panel">
+      <h3>KPI Dashboard</h3>
+      <div id="kpis" class="kpis"></div>
+      <canvas id="supplierChart" height="100"></canvas>
+      <button onclick="loadDashboard()">Refresh KPIs</button>
+    </section>
+
+    <section id="suppliers" class="panel">
+      <h3>Suppliers</h3>
+      <input id="supplierName" placeholder="Supplier name" />
+      <button onclick="createSupplier()">Add Supplier</button>
+      <ul id="supplierList"></ul>
+    </section>
+
+    <section id="inventory" class="panel">
+      <h3>Inventory</h3>
+      <button onclick="loadInventory()">Load Inventory</button>
+      <ul id="inventoryList"></ul>
+    </section>
+  </main>
+</div>
+<script src="/js/app.js"></script>
+</body>
+</html>
